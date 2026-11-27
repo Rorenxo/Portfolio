@@ -24,7 +24,7 @@ const Resume = () => {
                 BSIT Student • Front-End Developer • IT Support • Graphic Designer
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 ">
               <Button href={resumePath} variant="outline" icon={FiEye} className="text-xs py-2.5">
                 View Resume
               </Button>
@@ -56,7 +56,7 @@ const Resume = () => {
               <div>
                 <h4 className="text-sm font-bold theme-heading mb-3">Technical Stack &amp; Tools</h4>
                 <p className="text-sm theme-copy leading-relaxed">
-                  React, Vite, Tailwind CSS, HTML/CSS, JavaScript, PHP, MySQL, Adobe Photoshop, Adobe Illustrator, Canva, Microsoft Office.
+                  React, Vite, Tailwind CSS, HTML/CSS, JavaScript, PHP, Supabase, Adobe Photoshop, Adobe Illustrator, Canva, Figma Microsoft Office.
                 </p>
               </div>
             </div>

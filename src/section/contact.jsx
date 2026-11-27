@@ -96,11 +96,11 @@ const Contact = () => {
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-6">
             <div className="p-6 rounded-2xl theme-card border shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl theme-accent-bg border flex items-center justify-center text-xl">
+              <div className="w-12 h-12 rounded-xl theme-card-muted border theme-heading border flex items-center justify-center text-xl">
                 <FiMail />
               </div>
               <div>
-                <span className="text-xs theme-subtle block">Email Address</span>
+                <span className="text-xs theme-card block">Email Address</span>
                 <a href={`mailto:${contactEmail}`} className="text-sm font-semibold theme-heading hover:text-sky-600 dark:hover:text-sky-400 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                   {contactEmail}
                 </a>
@@ -108,11 +108,11 @@ const Contact = () => {
             </div>
 
             <div className="p-6 rounded-2xl theme-card border shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl theme-accent-bg border flex items-center justify-center text-xl">
+              <div className="w-12 h-12 rounded-xl theme-card-muted border theme-heading  border flex items-center justify-center text-xl">
                 <FiPhone />
               </div>
               <div>
-                <span className="text-xs theme-subtle block">Phone Number</span>
+                <span className="text-xs theme-card-muted theme-heading block">Phone Number</span>
                 <span className="text-sm font-semibold theme-heading">+63 951 3164 112</span>
               </div>
             </div>
@@ -144,13 +144,11 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="p-8 rounded-2xl theme-card border shadow-md space-y-6">
               {statusMessage && (
                 <div
-                  className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-opacity duration-300 ${
-                    bannerVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                  } ${
-                    status === 'success'
+                  className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-opacity duration-300 ${bannerVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    } ${status === 'success'
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300'
                       : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300'
-                  }`}
+                    }`}
                   role={status === 'error' ? 'alert' : 'status'}
                   aria-live="polite"
                 >
@@ -217,26 +215,26 @@ const Contact = () => {
             </form>
           </div>
 
-            {/*  modal */}
-            {modalOpen && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
-                <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={() => setModalOpen(false)} />
-                <div className="relative theme-card border rounded-2xl p-6 max-w-sm w-full shadow-lg z-10">
-                  <button
-                    type="button"
-                    onClick={() => setModalOpen(false)}
-                    className="absolute top-3 right-3 rounded-md theme-copy hover:bg-sky-500/10 p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                    aria-label="Close QR"
-                  >
-                    <FiX size={18} />
-                  </button>
-                  <h3 id="qr-modal-title" className="text-lg font-semibold mb-4 theme-heading">QR Code</h3>
-                  <img src={modalImage} alt="Messaging QR code" className="w-full h-auto rounded-md" />
-                </div>
+          {/*  modal */}
+          {modalOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+              <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={() => setModalOpen(false)} />
+              <div className="relative theme-card border rounded-2xl p-6 max-w-sm w-full shadow-lg z-10">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="absolute top-3 right-3 rounded-md theme-copy hover:bg-sky-500/10 p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  aria-label="Close QR"
+                >
+                  <FiX size={18} />
+                </button>
+                <h3 id="qr-modal-title" className="text-lg font-semibold mb-4 theme-heading">QR Code</h3>
+                <img src={modalImage} alt="Messaging QR code" className="w-full h-auto rounded-md" />
               </div>
-            )}
+            </div>
+          )}
 
-          </div>
+        </div>
 
       </div>
     </section>

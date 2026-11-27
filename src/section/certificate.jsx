@@ -14,7 +14,7 @@ const Certificates = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8" target="_blank" rel="noreferrer">
           {certificates.map((cert) => (
             <CertificateCard key={cert.id} {...cert} />
           ))}

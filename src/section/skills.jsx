@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 
-// Use SVGs from the public folder (served from root).
 const skillItems = [
   { name: 'HTML', asset: '/html-5.svg' },
   { name: 'CSS', asset: '/css-3.svg' },
