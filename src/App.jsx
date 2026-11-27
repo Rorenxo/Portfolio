@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/navbar';
 import Footer from './components/footer';
 import BackToTop from './components/backTotop';
@@ -17,14 +18,6 @@ function App() {
     const savedTheme = window.localStorage.getItem('portfolio-theme');
     return savedTheme ? savedTheme === 'dark' : true;
   });
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -41,33 +34,33 @@ function App() {
     window.localStorage.setItem('portfolio-theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-white">
-        <div className="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4" />
-        <span className="text-sm font-medium tracking-widest text-slate-300 uppercase">Loading Portfolio...</span>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 font-poppins selection:bg-sky-500 selection:text-white">
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Certificates />
-        <Projects />
-        <Resume />
-        <Contact />
-      </main>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen theme-app transition-colors duration-300 selection:bg-sky-500 selection:text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-600 focus:text-white focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-300"
+        >
+          Skip to main content
+        </a>
 
-      <Footer />
-      <BackToTop />
-    </div>
+        <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+
+        <main id="main-content">
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Certificates />
+          <Projects />
+          <Resume />
+          <Contact />
+        </main>
+
+        <Footer />
+        <BackToTop />
+      </div>
+    </MotionConfig>
   );
 }
 

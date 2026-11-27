@@ -3,13 +3,13 @@ import { certificates } from '../data/certificate';
 
 const Certificates = () => {
   return (
-    <section id="certificates" className="py-20 bg-white dark:bg-slate-950">
+    <section id="certificates" className="py-20 theme-section-alt">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">Certificates & Credentials</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold theme-heading mb-4">Certificates &amp; Credentials</h2>
           <div className="w-16 h-1 bg-sky-600 mx-auto rounded-full mb-6" />
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="theme-copy leading-relaxed">
             Verified certifications validating technical expertise in Computer Systems Servicing, Cybersecurity fundamentals, and Cisco Network Infrastructure.
           </p>
         </div>

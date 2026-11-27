@@ -44,6 +44,14 @@ body {
   background: var(--theme-bg);
   font-family: 'Poppins', sans-serif;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    scroll-behavior: auto;
+  }
 }
 
 ::-webkit-scrollbar {

@@ -17,34 +17,28 @@ const skillItems = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-slate-950">
+    <section id="skills" className="py-20 theme-section-alt">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">Skills & Tools</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold theme-heading mb-4">Skills &amp; Tools</h2>
           <div className="w-16 h-1 bg-sky-600 mx-auto rounded-full mb-6" />
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            A blend of technical skills, creative tools, and support capabilities that I continue to strengthen every day.
+          <p className="theme-copy leading-relaxed">
+            Core front-end technologies, IT &amp; networking fundamentals, and graphic design tools used across my projects.
           </p>
         </div>
-
-        {/* Use flex-wrap and center so incomplete final rows are centered */}
         <div className="flex flex-wrap justify-center gap-6">
           {skillItems.map((skill) => (
-            <div key={skill.name} className="relative group flex items-center justify-center">
+            <div key={skill.name} className="relative group flex flex-col items-center justify-center p-3 rounded-xl theme-card border">
               <motion.img
                 src={skill.asset}
                 alt={skill.name}
-                whileHover={{ scale: 1.2 }}
+                whileHover={{ scale: 1.12 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className="h-18 w-28 object-contain cursor-pointer"
+                className="h-16 w-24 object-contain"
               />
-
-              {/* name overlay shown on hover */}
-              <div className="absolute inset-0 flex items-end justify-center pb-2 pointer-events-none">
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/70 text-white text-sm rounded px-2 py-1">
-                  {skill.name}
-                </span>
-              </div>
+              <span className="mt-2 text-xs font-medium theme-copy">
+                {skill.name}
+              </span>
             </div>
           ))}
         </div>

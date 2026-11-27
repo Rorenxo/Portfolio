@@ -1,74 +1,78 @@
+import firstWork from '../assets/ps/1ST WORK.jpg';
+import artboard1 from '../assets/ps/Artboard 1.png';
+import artboard2 from '../assets/ps/Artboard 2.png';
+import cutting from '../assets/ps/Cutting.jpg';
+import qeqwe from '../assets/ps/qeqwe.jpg';
+
 export const webProjects = [
   {
     id: 1,
     title: "IT Equipment Management System",
+    category: "Full-Stack Web App",
     description: "A web-based inventory and technical dispatch platform for managing hardware assets and servicing records.",
     tags: ["React", "Tailwind CSS", "PHP", "MySQL"],
-    image: "https://via.placeholder.com/600x400/0f172a/38bdf8?text=IT+Management+System",
-    github: "https://github.com",
-    demo: "https://example.com"
+    image: null,
+    github: null,
+    demo: null
   },
   {
     id: 2,
     title: "Client Service Scheduling Portal",
+    category: "Front-End Interface",
     description: "A responsive appointment booking interface designed for remote services, featuring dynamic forms and calendar views.",
     tags: ["React", "JavaScript", "Tailwind CSS"],
-    image: "https://via.placeholder.com/600x400/0f172a/38bdf8?text=Scheduling+Portal",
-    github: "https://github.com",
-    demo: "https://example.com"
+    image: null,
+    github: null,
+    demo: null
   },
   {
     id: 3,
     title: "E-Commerce Graphic Asset Store",
+    category: "Storefront Prototype",
     description: "A digital storefront prototype built to display visual assets, digital downloads, and custom merchandise packages.",
     tags: ["HTML", "CSS", "JavaScript", "PHP"],
-    image: "https://via.placeholder.com/600x400/0f172a/38bdf8?text=Asset+Storefront",
-    github: "https://github.com",
-    demo: "https://example.com"
+    image: null,
+    github: null,
+    demo: null
   }
 ];
 
 export const graphicDesignProjects = [
   {
     id: 1,
-    title: "Esports Tournament Trophy Badges",
-    category: "Trophy Badges",
-    image: "https://via.placeholder.com/600x600/0b1329/0284c7?text=Custom+Trophy+Badges",
-    tools: ["Adobe Illustrator", "Photoshop"]
-  },
-  {
-    id: 2,
-    title: "Corporate Identity Brand Logo",
-    category: "Logos",
-    image: "https://via.placeholder.com/600x600/0b1329/0284c7?text=Vector+Brand+Logo",
-    tools: ["Adobe Illustrator"]
-  },
-  {
-    id: 3,
-    title: "Marathon Finisher Custom Medals",
-    category: "Custom Medals",
-    image: "https://via.placeholder.com/600x600/0b1329/0284c7?text=Custom+Medal+Design",
-    tools: ["Adobe Illustrator", "Photoshop"]
-  },
-  {
-    id: 4,
-    title: "Cybersecurity Awareness Infographic",
-    category: "Infographics",
-    image: "https://via.placeholder.com/600x600/0b1329/0284c7?text=Tech+Infographic",
-    tools: ["Canva", "Photoshop"]
-  },
-  {
-    id: 5,
-    title: "Tech Conference Event Poster",
-    category: "Posters",
-    image: "https://via.placeholder.com/600x600/0b1329/0284c7?text=Event+Poster",
+    title: "TechBits Pins",
+    category: "Infographics & Print",
+    image: "/tarps.png",
     tools: ["Adobe Photoshop"]
   },
   {
-    id: 6,
-    title: "Social Media Branding Kit",
-    category: "Social Media Designs",
-    image: "https://via.placeholder.com/600x600/0b1329/0284c7?text=Branding+Kit",
-    tools: ["Canva", "Illustrator"]
+    id: 2,
+    title: "Artboard Series (Front & Back)",
+    category: "Creative Artwork & Mockup",
+    image: artboard1,
+    images: [artboard1, artboard2],
+    isStacked: true,
+    tools: ["Adobe Photoshop", "Illustrator"]
+  },
+  {
+    id: 3,
+    title: "Promotional Banner Design",
+    category: "Advertising & Layout",
+    image: firstWork,
+    tools: ["Adobe Photoshop"]
+  },
+  {
+    id: 4,
+    title: "Print & Cutting Mockup",
+    category: "Print Design",
+    image: cutting,
+    tools: ["Adobe Photoshop"]
+  },
+  {
+    id: 5,
+    title: "Visual Branding Poster",
+    category: "Branding & Print",
+    image: qeqwe,
+    tools: ["Adobe Photoshop"]
   }
 ];

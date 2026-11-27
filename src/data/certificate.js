@@ -1,3 +1,6 @@
+import tesdaLogo from '../assets/tesda.png';
+import ciscoLogo from '../assets/cisco-logo-16.png';
+
 export const certificates = [
   {
     id: 1,
@@ -5,8 +8,8 @@ export const certificates = [
     issuer: "TESDA",
     date: "Certified",
     description: "Completed training in computer hardware servicing, troubleshooting, and basic technical support fundamentals.",
-    image: "https://via.placeholder.com/600x400/0f172a/0284c7?text=TESDA+CSS+NC+II",
-    credentialUrl: "#"
+    image: tesdaLogo,
+    credentialUrl: "/NCII%20Tesda.pdf"
   },
   {
     id: 2,
@@ -14,16 +17,16 @@ export const certificates = [
     issuer: "Cisco Networking Academy",
     date: "Certified",
     description: "Built a foundational understanding of cybersecurity concepts, online safety, and threat awareness.",
-    image: "https://via.placeholder.com/600x400/0f172a/0284c7?text=Cisco+Cybersecurity",
-    credentialUrl: "#"
+    image: ciscoLogo,
+    credentialUrl: "/Introduction_to_Cybersecurity_certificate_202310508-gordoncollege-edu-ph_8105ead0-e6ba-474d-b692-6e9eaf9fe1d7.pdf"
   },
   {
     id: 3,
-    title: "Introduction to Networks",
+    title: "CCNA: Switching, Routing, and Wireless Essentials",
     issuer: "Cisco Networking Academy",
     date: "Certified",
-    description: "Learned networking basics, IP addressing, and essential concepts behind modern network communication.",
-    image: "https://via.placeholder.com/600x400/0f172a/0284c7?text=Cisco+Networks",
-    credentialUrl: "#"
+    description: "Learned switching, routing, wireless networking, and essential concepts behind modern network infrastructure.",
+    image: ciscoLogo,
+    credentialUrl: "/CCNA-_Switching-_Routing-_and_Wireless_Essentials_certificate_202310508-gordoncollege-edu-ph_6a324500-e6fa-4a2b-822a-0255fc9984b7.pdf"
   }
 ];
