@@ -16,16 +16,16 @@ const Resume = () => {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto rounded-3xl theme-card border p-8 sm:p-12 shadow-xl">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 pb-8 border-b border-[var(--theme-border)]">
+        <div className="max-w-3xl mx-auto rounded-3xl theme-card border px-5 py-6 pt-9 p-4 sm:p-12 shadow-xl">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-5 pb-8 border-b border-[var(--theme-border)] text-center sm:text-left">
             <div>
               <h3 className="text-2xl font-bold theme-heading">John Lourence T. Lingad</h3>
             </div>
-            <div className="flex flex-wrap gap-2 ">
-              <Button href={resumePath} variant="outline" icon={FiEye} className="text-xs py-2.5">
+            <div className="flex items-center justify-center gap-2.5 w-auto">
+              <Button href={resumePath} variant="outline" icon={FiEye} className="text-xs px-3.5 py-2">
                 View Resume
               </Button>
-              <Button href={resumePath} download="Lingad_John_Lourence_Resume.pdf" icon={FiDownload} className="text-xs py-2.5">
+              <Button href={resumePath} download="Lingad_John_Lourence_Resume.pdf" icon={FiDownload} className="text-xs px-3.5 py-2">
                 Download CV
               </Button>
             </div>

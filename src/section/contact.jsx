@@ -1,15 +1,20 @@
 import { useState, useEffect, useRef } from 'react';
-import { FiMail, FiPhone, FiLinkedin, FiGithub, FiFacebook, FiSend, FiX } from 'react-icons/fi';
+import { FiMail, FiPhone, FiLinkedin, FiGithub, FiFacebook, FiSend, FiX, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
 import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 
 const contactEmail = 'lingadlourence06@gmail.com';
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
   const [status, setStatus] = useState('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [bannerVisible, setBannerVisible] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalImage, setModalImage] = useState('/psd.png');
+  const [modalData, setModalData] = useState({ title: '', image: '', desc: '' });
   const timersRef = useRef([]);
 
   const clearTimers = () => {
@@ -38,6 +43,11 @@ const Contact = () => {
     timersRef.current.push(id);
   };
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     clearTimers();
@@ -45,25 +55,66 @@ const Contact = () => {
     setStatusMessage('');
     setBannerVisible(false);
 
-    const form = event.currentTarget;
-    const formData = new FormData(form);
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body: formData,
-      });
+      if (serviceId && templateId && publicKey) {
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            service_id: serviceId,
+            template_id: templateId,
+            user_id: publicKey,
+            template_params: {
+              from_name: formData.name,
+              reply_to: formData.email,
+              user_email: formData.email,
+              message: formData.message,
+              to_name: 'John Lourence',
+            },
+          }),
+        });
 
-      if (!response.ok) {
-        throw new Error(`Submission failed (${response.status})`);
+        if (!response.ok) {
+          const errText = await response.text();
+          console.error('EmailJS Error:', response.status, errText);
+          throw new Error(`EmailJS error (${response.status}): ${errText}`);
+        }
+      } else {
+        const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+            _subject: `Portfolio Message from ${formData.name}`,
+            _captcha: 'false',
+          }),
+        });
+
+        const result = await response.json().catch(() => null);
+        console.log('FormSubmit response:', response.status, result);
+
+        if (!response.ok) {
+          throw new Error(result?.message || `Form submission failed with status ${response.status}`);
+        }
+        if (result && result.success === 'false') {
+          throw new Error(result.message || 'Form submission unverified.');
+        }
       }
 
-      form.reset();
+      setFormData({ name: '', email: '', message: '' });
       setStatus('success');
-      setStatusMessage('Message sent successfully. Thank you for reaching out!');
+      setStatusMessage('Message sent successfully! Thank you for reaching out.');
       setBannerVisible(true);
 
       const fadeId = setTimeout(() => setBannerVisible(false), 5000);
@@ -72,87 +123,136 @@ const Contact = () => {
         setStatusMessage('');
       }, 5500);
       timersRef.current.push(fadeId, resetId);
-    } catch {
+    } catch (err) {
+      console.error('Contact Form Send Failed:', err);
       setStatus('error');
-      setStatusMessage(`Sorry, the message could not be sent. Please email ${contactEmail} directly instead.`);
+      setStatusMessage(`Sorry, the message could not be sent. Please email ${contactEmail} directly or verify your email configuration.`);
       setBannerVisible(true);
     }
   };
 
+  const openQrModal = (title, image, desc) => {
+    setModalData({ title, image, desc });
+    setModalOpen(true);
+  };
+
   return (
-    <section id="contact" className="py-20 theme-section">
+    <section id="contact" className="py-24 theme-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 flex flex-col justify-start text-center lg:text-left items-center lg:items-start">
+            <div className="flex items-center justify-center lg:justify-start gap-3.5 mb-3">
+              <img
+                src="/head.png"
+                alt="Lorenzo"
+                className="w-12 h-12 sm:w-14 sm:h-14 object-cover p-0.5"
+              />
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                Get in Touch
+              </span>
+            </div>
 
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold theme-heading mb-4">Get In Touch</h2>
-          <div className="w-16 h-1 bg-sky-600 mx-auto rounded-full mb-6" />
-          <p className="theme-copy leading-relaxed">
-            Interested in working together or discussing internship and entry-level opportunities? Feel free to reach out directly.
-          </p>
-        </div>
+            <h2 className="text-4xl sm:text-5xl font-extrabold theme-heading leading-tight mb-4">
+              Let's <span className="text-sky-600 dark:text-sky-400">Connect</span>
+            </h2>
 
-        <div className="grid lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
-
-          {/* Contact Details */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-2xl theme-card border shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl theme-card-muted border theme-heading border flex items-center justify-center text-xl">
-                <FiMail />
-              </div>
-              <div>
-                <span className="text-xs theme-card block">Email Address</span>
-                <a href={`mailto:${contactEmail}`} className="text-sm font-semibold theme-heading hover:text-sky-600 dark:hover:text-sky-400 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            <p className="theme-copy leading-relaxed text-sm sm:text-base mb-8 max-w-lg lg:max-w-none">
+              Have a question, project idea, or opportunity in mind? I'd love to hear from you! Feel free to reach out for collaborations, professional opportunities, or just to connect.
+            </p>
+            <div className="space-y-3 mb-8 w-fit mx-auto lg:mx-0 flex flex-col items-start">
+              <div className="flex items-center gap-3 text-sm theme-copy">
+                <div className="w-8 h-8 rounded-lg theme-card-muted border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                  <FiMail size={15} />
+                </div>
+                <a href={`mailto:${contactEmail}`} className="font-medium hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
                   {contactEmail}
                 </a>
               </div>
-            </div>
 
-            <div className="p-6 rounded-2xl theme-card border shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl theme-card-muted border theme-heading  border flex items-center justify-center text-xl">
-                <FiPhone />
-              </div>
-              <div>
-                <span className="text-xs theme-card-muted theme-heading block">Phone Number</span>
-                <span className="text-sm font-semibold theme-heading">+63 951 3164 112</span>
+              <div className="flex items-center gap-3 text-sm theme-copy">
+                <div className="w-8 h-8 rounded-lg theme-card-muted border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                  <FiPhone size={15} />
+                </div>
+                <a href="tel:+639513164112" className="font-medium hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+                  +63 951 3164 112
+                </a>
               </div>
             </div>
-
-            <div className="p-6 rounded-2xl theme-card border shadow-sm">
-              <span className="text-xs theme-subtle block mb-3">Connect on Social Platforms</span>
-              <div className="flex flex-wrap gap-3">
-                <a href="https://www.linkedin.com/in/john-lourence-lingad-99305938b/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="p-3 rounded-lg theme-card-muted border theme-heading hover:bg-sky-600 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                  <FiLinkedin size={18} aria-hidden="true" />
+            <div className="w-full flex flex-col items-center lg:items-start">
+              <span className="text-xs uppercase font-bold tracking-wider theme-heading block mb-3.5">
+                Connect on my Social Platforms :
+              </span>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a
+                  href="https://www.linkedin.com/in/john-lourence-lingad-99305938b/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="w-10 h-10 rounded-full theme-card-muted border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all duration-200 hover:border-sky-500 hover:text-sky-600 dark:hover:border-sky-400 dark:hover:text-sky-400 hover:shadow-sm hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                >
+                  <FiLinkedin size={17} aria-hidden="true" />
                 </a>
-                <a href="https://github.com/Rorenxo" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="p-3 rounded-lg theme-card-muted border theme-heading hover:bg-sky-600 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                  <FiGithub size={18} aria-hidden="true" />
+                <a
+                  href="https://github.com/Rorenxo"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub profile"
+                  className="w-10 h-10 rounded-full theme-card-muted border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all duration-200 hover:border-sky-500 hover:text-sky-600 dark:hover:border-sky-400 dark:hover:text-sky-400 hover:shadow-sm hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                >
+                  <FiGithub size={17} aria-hidden="true" />
                 </a>
-                <a href="https://www.facebook.com/lorenxo.lingad" target="_blank" rel="noreferrer" aria-label="Facebook profile" className="p-3 rounded-lg theme-card-muted border theme-heading hover:bg-sky-600 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                  <FiFacebook size={18} aria-hidden="true" />
+                <a
+                  href="https://www.facebook.com/lorenxo.lingad"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook profile"
+                  className="w-10 h-10 rounded-full theme-card-muted border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all duration-200 hover:border-sky-500 hover:text-sky-600 dark:hover:border-sky-400 dark:hover:text-sky-400 hover:shadow-sm hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                >
+                  <FiFacebook size={17} aria-hidden="true" />
                 </a>
-                <button type="button" onClick={() => { setModalImage('/psd.png'); setModalOpen(true); }} className="p-3 rounded-lg theme-card-muted border theme-heading hover:bg-sky-600 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" aria-label="View Telegram QR code">
-                  <FaTelegramPlane size={18} aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => openQrModal('Telegram QR Code', '/psd.png', 'Scan to chat on Telegram')}
+                  className="w-10 h-10 rounded-full theme-card-muted border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all duration-200 hover:border-sky-500 hover:text-sky-600 dark:hover:border-sky-400 dark:hover:text-sky-400 hover:shadow-sm hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer"
+                  aria-label="View Telegram QR code"
+                >
+                  <FaTelegramPlane size={17} aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => { setModalImage('/wattsapp.jpg'); setModalOpen(true); }} className="p-3 rounded-lg theme-card-muted border theme-heading hover:bg-sky-600 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" aria-label="View WhatsApp QR code">
-                  <FaWhatsapp size={18} aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => openQrModal('WhatsApp QR Code', '/wattsapp.jpg', 'Scan to chat on WhatsApp')}
+                  className="w-10 h-10 rounded-full theme-card-muted border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all duration-200 hover:border-sky-500 hover:text-sky-600 dark:hover:border-sky-400 dark:hover:text-sky-400 hover:shadow-sm hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer"
+                  aria-label="View WhatsApp QR code"
+                >
+                  <FaWhatsapp size={17} aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Form */}
+          {/* Right Column: Form (Retained clean card UI) */}
           <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} className="p-8 rounded-2xl theme-card border shadow-md space-y-6">
+            <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-2xl theme-card border shadow-lg space-y-5">
+
+              {/* Status Alert Banner */}
               {statusMessage && (
                 <div
-                  className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-opacity duration-300 ${bannerVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-300 ${bannerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
                     } ${status === 'success'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300'
-                      : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                      : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300'
                     }`}
                   role={status === 'error' ? 'alert' : 'status'}
                   aria-live="polite"
                 >
-                  <span>{statusMessage}</span>
+                  <div className="flex items-center gap-2">
+                    {status === 'success' ? (
+                      <FiCheckCircle className="shrink-0 text-emerald-600 dark:text-emerald-400 text-lg" />
+                    ) : (
+                      <FiAlertCircle className="shrink-0 text-rose-600 dark:text-rose-400 text-lg" />
+                    )}
+                    <span>{statusMessage}</span>
+                  </div>
                   <button
                     type="button"
                     onClick={dismissBanner}
@@ -164,72 +264,87 @@ const Contact = () => {
                 </div>
               )}
 
-              <input type="hidden" name="_subject" value="New portfolio message" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_template" value="table" />
+              {/* Inputs */}
+              <div className="space-y-4">
+                <div>
+                  <label htmlFor="contact-name" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Enter your name"
+                    required
+                    className="w-full px-4 py-3.5 rounded-xl theme-field border transition-all duration-200 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                  />
+                </div>
 
-              <div>
-                <label htmlFor="contact-name" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">Your Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  name="name"
-                  placeholder="Your full name"
-                  required
-                  className="w-full px-4 py-3 rounded-lg theme-field border focus:outline-none focus:ring-2 focus:ring-sky-500"
-                />
+                <div>
+                  <label htmlFor="contact-email" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Enter your Email address"
+                    required
+                    className="w-full px-4 py-3.5 rounded-xl theme-field border transition-all duration-200 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-message" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows="5"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Type your message here..."
+                    required
+                    className="w-full px-4 py-3.5 rounded-xl theme-field border transition-all duration-200 resize-none focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="contact-email" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">Your Email</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="email"
-                  placeholder="you@example.com"
-                  required
-                  className="w-full px-4 py-3 rounded-lg theme-field border focus:outline-none focus:ring-2 focus:ring-sky-500"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">Message</label>
-                <textarea
-                  id="contact-message"
-                  rows="4"
-                  name="message"
-                  placeholder="Type your message here..."
-                  required
-                  className="w-full px-4 py-3 rounded-lg theme-field border focus:outline-none focus:ring-2 focus:ring-sky-500"
-                />
-              </div>
-
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="inline-flex w-full items-center justify-center rounded-lg border border-transparent bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-3 font-medium text-white shadow-md transition-all duration-300 hover:from-sky-500 hover:to-blue-600 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 dark:focus:ring-offset-slate-950"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-200 hover:from-sky-500 hover:to-blue-500 hover:shadow-lg active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
               >
-                <FiSend className="mr-2 text-lg" />
-                {status === 'sending' ? 'Sending...' : 'Send Message'}
+                <FiSend className={`text-lg transition-transform ${status === 'sending' ? 'animate-pulse' : ''}`} />
+                <span>{status === 'sending' ? 'Sending Message...' : 'Submit'}</span>
               </button>
             </form>
           </div>
 
-          {/*  modal */}
+          {/* QR Code Modal */}
           {modalOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
-              <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={() => setModalOpen(false)} />
-              <div className="relative theme-card border rounded-2xl p-6 max-w-sm w-full shadow-lg z-10">
+              <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity" onClick={() => setModalOpen(false)} />
+              <div className="relative theme-card border rounded-2xl p-6 max-w-sm w-full shadow-2xl z-10 text-center animate-in fade-in zoom-in-95 duration-200">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="absolute top-3 right-3 rounded-md theme-copy hover:bg-sky-500/10 p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  className="absolute top-4 right-4 rounded-lg theme-copy hover:bg-slate-500/10 p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer"
                   aria-label="Close QR"
                 >
                   <FiX size={18} />
                 </button>
-                <h3 id="qr-modal-title" className="text-lg font-semibold mb-4 theme-heading">QR Code</h3>
-                <img src={modalImage} alt="Messaging QR code" className="w-full h-auto rounded-md" />
+                <h3 id="qr-modal-title" className="text-lg font-bold mb-1 theme-heading">{modalData.title}</h3>
+                {modalData.desc && <p className="text-xs theme-subtle mb-4">{modalData.desc}</p>}
+                <div className="p-3 bg-white rounded-xl shadow-inner inline-block">
+                  <img src={modalData.image} alt={modalData.title} className="w-64 h-auto rounded-lg mx-auto object-contain" />
+                </div>
               </div>
             </div>
           )}

@@ -44,11 +44,11 @@ const Hero = () => {
               Passionate about <span className="font-semibold theme-heading">Web Development, UI/UX Design, and Graphic Design, </span> with practical experience in  <span className="font-semibold theme-heading">IT Support & Operations.</span> <span className="font-semibold theme-heading"> </span> experience.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <Button href="#projects" icon={FiFolder}>
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:gap-4 justify-center md:justify-start w-full sm:w-auto">
+              <Button href="#projects" icon={FiFolder} className="w-full sm:w-auto justify-center text-xs sm:text-sm">
                 View Projects
               </Button>
-              <Button href="/Lingad_John_Lourence_Resume.pdf" download="Lingad_John_Lourence_Resume.pdf" variant="secondary" icon={FiDownload}>
+              <Button href="/Lingad_John_Lourence_Resume.pdf" download="Lingad_John_Lourence_Resume.pdf" variant="secondary" icon={FiDownload} className="w-full sm:w-auto justify-center text-xs sm:text-sm">
                 Download CV
               </Button>
             </div>

@@ -16,7 +16,7 @@ import Contact from './section/contact';
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
     const savedTheme = window.localStorage.getItem('portfolio-theme');
-    return savedTheme ? savedTheme === 'dark' : true;
+    return savedTheme ? savedTheme === 'dark' : false;
   });
 
   useEffect(() => {
