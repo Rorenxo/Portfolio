@@ -41,7 +41,7 @@ const Hero = () => {
             </h2>
 
             <p className="theme-copy text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto md:mx-0">
-              Passionate about <span className="font-semibold theme-heading">Web Development, UI/UX Design, and Graphic Design, </span> with practical experience in  <span className="font-semibold theme-heading">IT Support & Operations.</span> <span className="font-semibold theme-heading"> </span> experience.
+              Passionate about <span className="font-semibold theme-heading">Web Development, UI/UX and Graphic Designer, </span> with practical experience in  <span className="font-semibold theme-heading">IT Support & Operations.</span> <span className="font-semibold theme-heading"> </span>
             </p>
 
             <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:gap-4 justify-center md:justify-start w-full sm:w-auto">

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { FiMail, FiPhone, FiLinkedin, FiGithub, FiFacebook, FiSend, FiX, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiMail, FiPhone, FiLinkedin, FiGithub, FiFacebook, FiSend, FiX, FiCheckCircle, FiAlertCircle, FiLoader } from 'react-icons/fi';
 import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa';
 
 const contactEmail = 'lingadlourence06@gmail.com';
@@ -102,12 +103,17 @@ const Contact = () => {
         });
 
         const result = await response.json().catch(() => null);
-        console.log('FormSubmit response:', response.status, result);
 
         if (!response.ok) {
           throw new Error(result?.message || `Form submission failed with status ${response.status}`);
         }
         if (result && result.success === 'false') {
+          if (result.message && result.message.toLowerCase().includes('activation')) {
+            setStatus('error');
+            setStatusMessage("Form activation required: Check lingadlourence06@gmail.com and click 'Activate Form' to enable messages.");
+            setBannerVisible(true);
+            return;
+          }
           throw new Error(result.message || 'Form submission unverified.');
         }
       }
@@ -126,7 +132,10 @@ const Contact = () => {
     } catch (err) {
       console.error('Contact Form Send Failed:', err);
       setStatus('error');
-      setStatusMessage(`Sorry, the message could not be sent. Please email ${contactEmail} directly or verify your email configuration.`);
+      const msg = err.message && !err.message.includes('fetch failed') && !err.message.includes('NetworkError')
+        ? err.message
+        : `Sorry, the message could not be sent. Please email ${contactEmail} directly.`;
+      setStatusMessage(msg);
       setBannerVisible(true);
     }
   };
@@ -229,42 +238,51 @@ const Contact = () => {
               </div>
             </div>
           </div>
-
-          {/* Right Column: Form (Retained clean card UI) */}
           <div className="lg:col-span-7">
             <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-2xl theme-card border shadow-lg space-y-5">
-
-              {/* Status Alert Banner */}
-              {statusMessage && (
-                <div
-                  className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-300 ${bannerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
-                    } ${status === 'success'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300'
-                      : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300'
+              <AnimatePresence mode="wait">
+                {bannerVisible && statusMessage && (
+                  <motion.div
+                    key={status}
+                    initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-sm backdrop-blur-sm ${
+                      status === 'success'
+                        ? 'border-emerald-500/25 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200'
+                        : 'border-rose-500/25 bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200'
                     }`}
-                  role={status === 'error' ? 'alert' : 'status'}
-                  aria-live="polite"
-                >
-                  <div className="flex items-center gap-2">
-                    {status === 'success' ? (
-                      <FiCheckCircle className="shrink-0 text-emerald-600 dark:text-emerald-400 text-lg" />
-                    ) : (
-                      <FiAlertCircle className="shrink-0 text-rose-600 dark:text-rose-400 text-lg" />
-                    )}
-                    <span>{statusMessage}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={dismissBanner}
-                    aria-label="Dismiss notification"
-                    className="shrink-0 rounded-md p-0.5 hover:bg-black/5 dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                    role={status === 'error' ? 'alert' : 'status'}
+                    aria-live="polite"
                   >
-                    <FiX size={16} />
-                  </button>
-                </div>
-              )}
-
-              {/* Inputs */}
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                          status === 'success'
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                            : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                        }`}
+                      >
+                        {status === 'success' ? (
+                          <FiCheckCircle size={15} aria-hidden="true" />
+                        ) : (
+                          <FiAlertCircle size={15} aria-hidden="true" />
+                        )}
+                      </div>
+                      <span className="leading-snug truncate sm:whitespace-normal">{statusMessage}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={dismissBanner}
+                      aria-label="Dismiss notification"
+                      className="shrink-0 rounded-lg p-1 text-current opacity-60 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                    >
+                      <FiX size={15} />
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <div className="space-y-4">
                 <div>
                   <label htmlFor="contact-name" className="block text-xs font-semibold theme-copy uppercase tracking-wider mb-2">
@@ -314,20 +332,20 @@ const Contact = () => {
                   />
                 </div>
               </div>
-
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-200 hover:from-sky-500 hover:to-blue-500 hover:shadow-lg active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-200 hover:from-sky-500 hover:to-blue-500 hover:shadow-lg active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-75 cursor-pointer"
               >
-                <FiSend className={`text-lg transition-transform ${status === 'sending' ? 'animate-pulse' : ''}`} />
-                <span>{status === 'sending' ? 'Sending Message...' : 'Submit'}</span>
+                {status === 'sending' ? (
+                  <FiLoader className="text-lg animate-spin" aria-hidden="true" />
+                ) : (
+                  <FiSend className="text-lg" aria-hidden="true" />
+                )}
+                <span>{status === 'sending' ? 'Sending Message...' : 'Send Message'}</span>
               </button>
             </form>
           </div>
-
-          {/* QR Code Modal */}
           {modalOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
               <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity" onClick={() => setModalOpen(false)} />

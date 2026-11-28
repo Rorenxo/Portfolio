@@ -1,16 +1,21 @@
-# React + Vite
+John Lourence T. Lingad
+BS Information Technology Student | Web Developer | UI/UX & Graphic Designer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+About Me
+I am a fourth-year BS Information Technology student passionate about web development, UI/UX design, and graphic design. I enjoy building responsive web applications and creating user-friendly digital experiences.
 
-Currently, two official plugins are available:
+I also have practical experience in IT support and operations through 200 hours of municipal OJT, with knowledge of computer troubleshooting, hardware maintenance, and networking.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Technical Skills
+Development: HTML, CSS, JavaScript, React, Vite, Tailwind CSS, PHP, MySQL, Supabase
+Design: Figma, Adobe Photoshop, Adobe Illustrator, Canva
+IT Support: Computer Troubleshooting, Hardware Maintenance, Networking, Microsoft Office
 
-## React Compiler
+Certifications
+TESDA Computer Systems Servicing (CSS) NC II
+Cisco Introduction to Cybersecurity
+Cisco CCNA: Switching, Routing, and Wireless Essentials
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Portfolio: View Website
+Resume: Download CV
+Projects: View Projects

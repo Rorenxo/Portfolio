@@ -35,8 +35,7 @@ const Resume = () => {
             <div>
               <h4 className="text-sm font-bold theme-heading mb-3">Core Value Proposition</h4>
               <p className="text-sm theme-copy leading-relaxed">
-                I bridge the gap between clean front-end engineering, visual design, and certified IT infrastructure support. Backed by TESDA CSS NC II and Cisco networking credentials,
-                I build responsive web applications and maintain reliable day-to-day technical operations.
+                A tech professional with skills in web development, design, and IT support, backed by hands-on experience and relevant industry certifications.
               </p>
             </div>
 
@@ -53,7 +52,7 @@ const Resume = () => {
               <div>
                 <h4 className="text-sm font-bold theme-heading mb-3">Technical Stack &amp; Tools</h4>
                 <p className="text-sm theme-copy leading-relaxed">
-                  React, Vite, Tailwind CSS, HTML/CSS, JavaScript, PHP, Supabase, Adobe Photoshop, Adobe Illustrator, Canva, Figma Microsoft Office.
+                  React, Vite, Tailwind CSS, HTML/CSS, JavaScript, PHP, Supabase, Adobe Photoshop, Adobe Illustrator, Canva, Figma &amp; Microsoft Office.
                 </p>
               </div>
             </div>

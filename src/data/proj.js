@@ -16,7 +16,7 @@ export const webProjects = [
     category: 'Web Application',
     description:
       'JJS Track is a full-stack order, booking, inventory, staff, invoice, chat, and notification system for JJS Sportswear.',
-    tags: ['React', 'Node.js', 'MongoDB'],
+    tags: ['React', 'Node.js', 'MongoDB' ,'Tailwind CSS'],
     image: jjsLanding,
     images: [jjsLanding, jjsMain, jjsLogin],
     github: 'https://github.com/MarkSilla/JJSTrack.git',
@@ -24,8 +24,8 @@ export const webProjects = [
   },
   {
     id: 2,
-    title: 'GCEC',
-    category: 'Full-Stack Web App',
+    title: 'GCEF',
+    category: 'Web Application',
     description:
       'GCEF is a campus event calendar system designed to help students, organizers, and administrators manage and track school events efficiently',
     tags: ['React', 'Node.js', 'Firebase'],
@@ -36,10 +36,10 @@ export const webProjects = [
   {
     id: 3,
     title: "De'klo",
-    category: 'Personal Money Tracking Web App',
+    category: 'Web Application',
     description:
       "De'klo is a personal finance and savings tracker designed to help users manage their money, track transactions, and monitor savings goals through a modern banking-inspired interface.",
-    tags: ['React', 'Supabase', 'Tailwind CSS'],
+    tags: ['React', 'Vite', 'Supabase', 'Tailwind CSS'],
     image: dekloLanding,
     images: [dekloLanding, dekloMain, dekloReport],
     github: 'https://github.com/Rorenxo/DE-KLO.git',
@@ -51,23 +51,17 @@ export const pubmatDesigns = [
   {
     id: 'pub-1',
     title: 'TechBits Pins',
-    category: 'Infographics & Print',
     image: '/tarps.png',
-    tools: ['Adobe Photoshop'],
   },
   {
     id: 'pub-2',
     title: "Owen's Inter-Company League",
-    category: 'Event Promotional Poster',
     image: artboard1,
-    tools: ['Adobe Photoshop'],
   },
   {
     id: 'pub-3',
     title: 'Visual Branding Poster',
-    category: 'Branding & Layout',
     image: qeqwe,
-    tools: ['Adobe Photoshop'],
   },
 ];
 
@@ -75,15 +69,11 @@ export const jerseyDesigns = [
   {
     id: 'jersey-1',
     title: 'Katrino Esports Jersey',
-    category: 'Esports Apparel Mockup',
     image: firstWork,
-    tools: ['Adobe Photoshop'],
   },
   {
     id: 'jersey-2',
     title: 'Autocad Jersey Mockup',
-    category: 'Print & Cutting Mockup',
     image: cutting,
-    tools: ['Adobe Photoshop'],
   },
 ];

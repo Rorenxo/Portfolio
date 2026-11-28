@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import ProjectCard from '../components/projcard';
 import LightboxModal from '../components/lightboxmodal';
 import { webProjects, pubmatDesigns, jerseyDesigns } from '../data/proj';
-import { FiMaximize2, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 function MobileHorizontalSlider({ items, renderItem, labelPrefix = 'Slide' }) {
   const trackRef = useRef(null);
@@ -96,36 +96,32 @@ function MobileHorizontalSlider({ items, renderItem, labelPrefix = 'Slide' }) {
 
 function DesignCard({ item, onSelect }) {
   return (
-    <button
-      type="button"
+    <div
+      className="group w-full rounded-2xl overflow-hidden theme-card border shadow-sm transition-all duration-300 hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,0.6)] cursor-pointer"
       onClick={() => onSelect(item)}
-      aria-label={`Inspect ${item.title} (${item.category})`}
-      className="group w-full rounded-2xl overflow-hidden theme-card border shadow-sm sm:shadow-md text-left flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-all duration-300 hover:shadow-lg"
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${item.title}`}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelect(item)}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-950">
+      <div className="w-full overflow-hidden" style={{ aspectRatio: '4/5' }}>
         <img
           src={item.image}
           alt={item.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-3.5 sm:p-4 w-full theme-card-muted border-t border-[var(--theme-border)] flex flex-col justify-between flex-grow gap-2">
-        <div>
-          <span className="text-[11px] sm:text-xs font-semibold theme-accent block truncate">
-            {item.category}
-          </span>
-          <h3 className="text-sm sm:text-base font-bold theme-heading leading-tight truncate mt-0.5">
-            {item.title}
-          </h3>
-        </div>
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--theme-border)]/50">
-          <span className="text-[11px] theme-subtle">{item.tools?.[0] || 'Adobe Photoshop'}</span>
-          <span className="inline-flex items-center gap-1 text-xs theme-subtle group-hover:text-sky-500 transition-colors">
-            <FiMaximize2 size={12} aria-hidden="true" /> View
-          </span>
-        </div>
+
+      <div className="flex items-center justify-between gap-2 px-4 py-3">
+        <span className="text-xs font-light theme-heading truncate">{item.title}</span>
+        <span
+          className="shrink-0 text-[11px] font-normal px-3 py-1.5 rounded-full border theme-copy transition-colors duration-200 group-hover:border-sky-500 group-hover:text-sky-500"
+          style={{ borderColor: 'var(--theme-border)' }}
+        >
+          View
+        </span>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -144,11 +140,11 @@ const Projects = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold theme-heading mb-3">
-            Featured Projects
+            My Projects
           </h2>
           <div className="w-12 h-1 bg-sky-600 mx-auto rounded-full mb-4" />
           <p className="theme-copy text-xs sm:text-sm md:text-base leading-relaxed">
-            Explore web application builds and verified graphic design deliverables.
+            Explore my web application builds and verified graphic design deliverables.
           </p>
         </div>
 
@@ -257,7 +253,7 @@ const Projects = () => {
                 )}
               />
 
-              <div className="hidden sm:grid sm:grid-cols-2 gap-6">
+              <div className="hidden sm:grid sm:grid-cols-2 gap-6 max-w-3xl">
                 {jerseyDesigns.map((item) => (
                   <DesignCard key={item.id} item={item} onSelect={setSelectedImage} />
                 ))}

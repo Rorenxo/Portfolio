@@ -59,11 +59,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
   const focusRing = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-      scrolled
-        ? 'theme-card shadow-lg py-3 border-b'
-        : 'bg-transparent py-5 theme-heading'
-    }`}>
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
+      ? 'theme-card shadow-lg py-3 border-b'
+      : 'bg-transparent py-5 theme-heading'
+      }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
         <a href="#home" className={`text-2xl font-bold tracking-tight flex items-center gap-0.5 theme-heading rounded-md ${focusRing}`}>
           Lorenzo<span className="theme-accent">.dev</span>
@@ -76,11 +75,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 key={link.name}
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-medium transition-colors ${focusRing} ${
-                  isActive
-                    ? 'theme-accent-bg border'
-                    : 'theme-copy hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10'
-                }`}
+                className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-medium transition-colors ${focusRing} ${isActive
+                  ? 'theme-accent-bg border'
+                  : 'theme-copy hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10'
+                  }`}
               >
                 {link.name}
               </a>
@@ -125,9 +123,9 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.25 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+              className="fixed inset-0 backdrop-blur-md"
               aria-hidden="true"
             />
             <motion.nav
@@ -136,8 +134,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="fixed inset-y-0 right-0 h-dvh w-full sm:w-80 theme-card border-l shadow-2xl flex flex-col justify-between p-6 overflow-y-auto"
+              transition={{ type: 'spring', stiffness: 340, damping: 34 }}
+              className="fixed inset-y-0 right-0 h-dvh w-[72%] max-w-[300px] theme-card border-l border-[var(--theme-border)] shadow-2xl flex flex-col justify-between p-5 sm:p-6 overflow-y-auto rounded-l-2xl"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 mb-6 border-b border-[var(--theme-border)]">
@@ -167,11 +165,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                         href={link.href}
                         aria-current={isActive ? 'location' : undefined}
                         onClick={() => setIsOpen(false)}
-                        className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${focusRing} ${
-                          isActive
-                            ? 'theme-accent-bg border'
-                            : 'theme-heading hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10'
-                        }`}
+                        className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${focusRing} ${isActive
+                          ? 'theme-accent-bg border'
+                          : 'theme-heading hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10'
+                          }`}
                       >
                         {link.name}
                       </a>
@@ -180,8 +177,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[var(--theme-border)] text-xs theme-subtle">
-                4th-Year BSIT • Front-End Developer • IT Support
+              <div className="pt-6 mt-6 text-center border-t border-[var(--theme-border)] text-xs theme-subtle">
+                Portfolio v1.0.0
               </div>
             </motion.nav>
           </div>

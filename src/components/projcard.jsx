@@ -35,11 +35,10 @@ const ProjectCard = ({
 
   const mediaBlock = (
     <div
-      className={`relative overflow-hidden aspect-video theme-card-muted ${
-        horizontal
-          ? 'w-full md:w-[54%] shrink-0 rounded-xl border border-[var(--theme-border)] shadow-lg'
-          : 'border-b border-[var(--theme-border)]'
-      }`}
+      className={`relative overflow-hidden aspect-video theme-card-muted ${horizontal
+        ? 'w-full md:w-[54%] shrink-0 rounded-xl border border-[var(--theme-border)] shadow-lg'
+        : 'border-b border-[var(--theme-border)]'
+        }`}
     >
       {currentImage ? (
         <>
@@ -52,7 +51,7 @@ const ProjectCard = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
           </AnimatePresence>
           {hasSlides && (
@@ -63,29 +62,17 @@ const ProjectCard = ({
                   type="button"
                   onClick={() => setSlideIdx(idx)}
                   aria-label={`Show ${title} screenshot ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === slideIdx ? 'w-4 bg-sky-400' : 'w-1.5 bg-white/50 hover:bg-white/80'
-                  }`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${idx === slideIdx ? 'w-4 bg-sky-400' : 'w-1.5 bg-white/50 hover:bg-white/80'
+                    }`}
                 />
               ))}
             </div>
           )}
         </>
       ) : (
-        <div className="w-full h-full p-6 flex flex-col justify-between bg-gradient-to-br from-sky-500/10 via-transparent to-teal-500/10">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md theme-accent-bg border">
-              <FiLayers aria-hidden="true" /> {category || 'Web Application'}
-            </span>
-            <div className="flex gap-1.5" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-            </div>
-          </div>
-          <div>
-            <div className="text-xs font-medium theme-subtle mb-1">Architecture &amp; Stack</div>
-            <div className="text-sm font-semibold theme-heading truncate">{tags.join(' • ')}</div>
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-sky-500/5 via-transparent to-teal-500/2">
+          <div className="p-4 rounded-2xl ">
+            <FiLayers size={36} className="text-sky-500/50 dark:text-sky-400/50" aria-hidden="true" />
           </div>
         </div>
       )}
@@ -123,9 +110,8 @@ const ProjectCard = ({
   if (horizontal) {
     return (
       <div
-        className={`group relative rounded-2xl theme-card border p-5 md:p-6 transition-all duration-300 hover:shadow-xl flex flex-col md:flex-row items-center gap-6 md:gap-8 ${
-          reversed ? 'md:flex-row-reverse' : ''
-        }`}
+        className={`group relative rounded-2xl theme-card border p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.65)] flex flex-col md:flex-row items-center gap-6 md:gap-8 ${reversed ? 'md:flex-row-reverse' : ''
+          }`}
       >
         {mediaBlock}
 
@@ -199,7 +185,7 @@ const ProjectCard = ({
   }
 
   return (
-    <div className="group rounded-2xl theme-card border overflow-hidden hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+    <div className="group rounded-2xl theme-card border overflow-hidden shadow-sm transition-all duration-300 hover:shadow-[0_16px_32px_-10px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_32px_-10px_rgba(0,0,0,0.55)] flex flex-col h-full">
       {mediaBlock}
 
       <div className="p-6 flex flex-col flex-grow">

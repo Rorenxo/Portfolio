@@ -16,8 +16,6 @@ const Experience = () => {
         <div className="max-w-3xl mx-auto relative border-l-2 border-sky-500/30 pl-6 sm:pl-8 space-y-10">
           {experiences.map((exp) => (
             <div key={exp.id} className="relative group">
-
-              {/* Timeline */}
               <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-sky-600 border-4 border-[var(--theme-bg)] shadow" />
 
               <div className="p-6 rounded-2xl theme-card border shadow-sm hover:shadow-md transition-shadow">

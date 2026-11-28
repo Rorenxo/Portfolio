@@ -105,11 +105,7 @@ const Certificates = () => {
             Verified certifications validating technical expertise in Computer Systems Servicing, Cybersecurity fundamentals, and Cisco Network Infrastructure.
           </p>
         </div>
-
-        {/* Mobile: 1 card swipeable slider like Projects section */}
         <MobileCertificatesSlider items={certificates} />
-
-        {/* Desktop / Tablet: multi-column grid */}
         <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {certificates.map((cert) => (
             <CertificateCard key={cert.id} {...cert} />
