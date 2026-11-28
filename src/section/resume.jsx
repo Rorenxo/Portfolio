@@ -20,9 +20,6 @@ const Resume = () => {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 pb-8 border-b border-[var(--theme-border)]">
             <div>
               <h3 className="text-2xl font-bold theme-heading">John Lourence T. Lingad</h3>
-              <p className="text-sm theme-accent font-medium mt-1">
-                BSIT Student • Front-End Developer • IT Support • Graphic Designer
-              </p>
             </div>
             <div className="flex flex-wrap gap-2 ">
               <Button href={resumePath} variant="outline" icon={FiEye} className="text-xs py-2.5">

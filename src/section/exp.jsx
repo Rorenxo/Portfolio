@@ -10,8 +10,7 @@ const Experience = () => {
           <h2 className="text-3xl sm:text-4xl font-extrabold theme-heading mb-4">Experience &amp; Journey</h2>
           <div className="w-16 h-1 bg-sky-600 mx-auto rounded-full mb-6" />
           <p className="theme-copy leading-relaxed">
-            Practical experience across customer service operations, a 240-hour municipal IT Support &amp; administrative OJT, and BSIT front-end web development.
-          </p>
+            Hands-on experience in IT support, administrative operations, &amp; customer service, complemented by practical skills developed through academic and professional work. </p>
         </div>
 
         <div className="max-w-3xl mx-auto relative border-l-2 border-sky-500/30 pl-6 sm:pl-8 space-y-10">

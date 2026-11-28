@@ -19,10 +19,10 @@ const Skills = () => {
     <section id="skills" className="py-20 theme-section-alt">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold theme-heading mb-4">Skills &amp; Tools</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold theme-heading mb-4">Technical Skills &amp; Tools</h2>
           <div className="w-16 h-1 bg-sky-600 mx-auto rounded-full mb-6" />
           <p className="theme-copy leading-relaxed">
-            Core front-end technologies, IT &amp; networking fundamentals, and graphic design tools used across my projects.
+            A combination of web development, user interface design, IT support, networking, &amp; creative tools applied across technical &amp; and design projects.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-6">
